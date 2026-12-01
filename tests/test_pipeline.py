@@ -1,10 +1,11 @@
 """Unit tests for the production autonomous pipeline CLI (rse_looper.pipeline)."""
 
-import math
+import json
+import sys
 import pytest
 import torch
 
-from rse_looper.pipeline import PipelineConfig, main, merge_generation_deltas, parse_config
+from rse_looper.pipeline import PipelineConfig, cli, merge_generation_deltas, parse_config
 
 
 def test_parse_config_and_validation():
@@ -25,10 +26,10 @@ def test_parse_config_and_validation():
 def test_merge_generation_deltas_weighted_average_and_union_keys():
     d1 = {"a": torch.tensor([2.0, 4.0]), "b": torch.tensor([1.0])}
     d2 = {"a": torch.tensor([6.0, 8.0]), "c": torch.tensor([3.0])}
-    m = merge_generation_deltas([d1, d2], weights=[1.0, 1.0])
-    assert torch.allclose(m["a"], torch.tensor([4.0, 6.0]))
-    assert math.isclose(m["b"].item(), 0.5, rel_tol=1e-6)
-    assert math.isclose(m["c"].item(), 1.5, rel_tol=1e-6)
+    merged = merge_generation_deltas([d1, d2], weights=[1.0, 3.0])
+    assert {key: tensor.tolist() for key, tensor in merged.items()} == {
+        "a": [5.0, 7.0], "b": [0.25], "c": [2.25],
+    }
 
     with pytest.raises(ValueError):
         merge_generation_deltas([])
@@ -36,12 +37,16 @@ def test_merge_generation_deltas_weighted_average_and_union_keys():
         merge_generation_deltas([d1, d2], weights=[1.0])
 
 
-def test_pipeline_dry_run_executes_preflight_cleanly():
-    res = main(["--stage", "both", "--gpus", "0,1,2,3,4,5", "--dry-run"])
-    assert res["dry_run"] is True
-    assert res["stage"] == "both"
-    assert res["gpus"] == [0, 1, 2, 3, 4, 5]
-    assert "causal_conv1d_installed" in res["preflight"]
+def test_console_dry_run_reports_preflight_and_returns_success(monkeypatch, capsys):
+    monkeypatch.setattr(sys, "argv", ["rse-looper", "--stage", "both", "--gpus", "0,1", "--dry-run"])
+    assert cli() is None
+    output = capsys.readouterr()
+    plan = json.loads(output.out)
+    assert output.err == ""
+    assert plan["dry_run"] is True
+    assert plan["stage"] == "both"
+    assert plan["gpus"] == [0, 1]
+    assert "causal_conv1d_installed" in plan["preflight"]
 
 
 def test_stage_modules_expose_runnable_cli_parsers():

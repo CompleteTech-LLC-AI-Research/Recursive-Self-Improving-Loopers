@@ -19,7 +19,7 @@ dev = ["pytest>=8.0"]
 figures = ["matplotlib>=3.9", "numpy>=1.26"]
 
 [project.scripts]
-rse-looper = "rse_looper.pipeline:main"
+rse-looper = "rse_looper.pipeline:cli"
 
 [tool.setuptools.packages.find]
 include = ["rse_looper*"]

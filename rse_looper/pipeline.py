@@ -14,6 +14,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import json
 from dataclasses import dataclass
 from typing import Dict, Mapping, Sequence
 import torch
@@ -189,5 +190,9 @@ def main(argv: Sequence[str] | None = None) -> dict:
     return plan
 
 
+def cli() -> None:
+    print(json.dumps(main(), indent=2))
+
+
 if __name__ == "__main__":
-    main()
+    cli()
