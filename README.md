@@ -1,3 +1,12 @@
+<!-- showcase:banner:start -->
+<p align="center">
+  <img src="docs/images/banner.png" alt="Recursive-Self-Improving-Loopers by CompleteTech LLC" width="100%">
+</p>
+<!-- showcase:banner:end -->
+
+> [!NOTE]
+> **Fork of [eelbaz/Recursive-Self-Improving-Loopers](https://github.com/eelbaz/Recursive-Self-Improving-Loopers)**, kept by CompleteTech LLC. The upstream README follows unchanged; the upstream license applies.
+
 # Recursive Self-Improving Loopers (`rse_looper`)
 
 [![Hugging Face Model](https://img.shields.io/badge/Hugging%20Face-Ex0bit%2FInkblot--2--mini-FFD21E?logo=huggingface&logoColor=000)](https://huggingface.co/Ex0bit/Inkblot-2-mini)
@@ -105,3 +114,21 @@ results/            6 final verified JSON benchmark files
 paper/              4-page paper (main.pdf) and 3 vector figures
 docs/               Standalone web report (index.html) and 220-DPI PNG figures
 ```
+
+<!-- showcase:credit:start -->
+<!-- generated-by: github-showcase-skill v=1.0.0 std=ct-std-v1 -->
+<p align="center"><sub>README styled with <a href="https://github.com/CompleteTech-Skills/github-showcase-skill">github-showcase-skill</a> by CompleteTech LLC · <a href="https://github.com/CompleteTech-Skills/github-showcase-skill#quick-start">Get the skill</a></sub></p>
+<!-- showcase:credit:end -->
+
+<!-- showcase:footer:start -->
+<p align="center">
+  <a href="https://www.complete.tech">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo-dark.png">
+      <img src="https://raw.githubusercontent.com/CompleteTech-Skills/github-showcase-skill/main/assets/brand/logo.png" alt="CompleteTech LLC" width="200">
+    </picture>
+  </a>
+  <br>
+  Built by <a href="https://www.complete.tech">CompleteTech LLC</a> · Innovation at Every Integration
+</p>
+<!-- showcase:footer:end -->
